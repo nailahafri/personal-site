@@ -10,6 +10,7 @@ import { ui } from "@/content/ui";
 import { localePath, type Locale } from "@/lib/i18n";
 import { CopyEmail } from "./CopyEmail";
 import { ProjectCarousel } from "./ProjectCarousel";
+import { BrandIcon } from "./BrandIcon";
 import { ProjectVisual } from "./ProjectVisual";
 import { Burst, Sparkle, Squiggle, Ticker } from "./Shapes";
 import { SkillLogo } from "./SkillLogo";
@@ -68,10 +69,12 @@ function Hero({ locale }: Props) {
               </a>
             </div>
             <p className="mt-5 flex gap-6">
-              <a className="link" href={profile.github.url}>
+              <a className="link inline-flex items-center gap-2" href={profile.github.url}>
+                <BrandIcon name="github" />
                 GitHub
               </a>
-              <a className="link" href={profile.linkedin.url}>
+              <a className="link inline-flex items-center gap-2" href={profile.linkedin.url}>
+                <BrandIcon name="linkedin" />
                 LinkedIn
               </a>
             </p>
@@ -305,8 +308,8 @@ function Beyond({ locale }: Props) {
 function Contact({ locale }: Props) {
   const t = ui.contact;
   const links = [
-    { name: "GitHub", ...profile.github },
-    { name: "LinkedIn", ...profile.linkedin },
+    { name: "GitHub", icon: "github", ...profile.github },
+    { name: "LinkedIn", icon: "linkedin", ...profile.linkedin },
   ];
   return (
     <section id="contact" className="block-sky section">
@@ -329,7 +332,8 @@ function Contact({ locale }: Props) {
                 href={link.url}
                 className="flex items-center justify-between gap-4 py-5 transition-colors hover:text-accent"
               >
-                <span className="min-w-0">
+                <BrandIcon name={link.icon as "github" | "linkedin"} className="size-8" />
+                <span className="min-w-0 flex-1">
                   <span className="block font-display text-2xl font-semibold">{link.name}</span>
                   <span className="block text-[0.95rem] break-words text-muted">{link.label}</span>
                 </span>

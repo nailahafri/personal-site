@@ -158,6 +158,7 @@ export const ui = {
   },
 
   footer: {
+    rights: l("All rights reserved", "Hak cipta dilindungi"),
     top: l("Back to top", "Kembali ke atas"),
   },
 

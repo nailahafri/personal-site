@@ -200,6 +200,22 @@
     color: var(--accent);
   }
 
+  /* The underline grows from the left instead of snapping in. */
+  .nav-link {
+    display: block;
+    padding-block: 0.5rem;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 calc(100% - 0.1rem) / 0 2px;
+    transition:
+      color 0.35s ease,
+      background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--accent);
+    background-size: 100% 2px;
+  }
+
   .icon-btn {
     display: inline-flex;
     align-items: center;

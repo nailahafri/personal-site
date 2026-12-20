@@ -94,7 +94,7 @@ export function Header({ locale }: { locale: Locale }) {
                   <Link
                     href={localePath(locale, `/#${item.id}`)}
                     aria-current={active === item.id ? "location" : undefined}
-                    className="block py-2 decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent aria-[current]:underline"
+                    className="nav-link"
                   >
                     {item.label[locale]}
                   </Link>
