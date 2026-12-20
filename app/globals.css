@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+/* Plum ink, blush paper, maroon accent and gold highlights (campus-project maroon and gold, sakura mauve). Light is the default look. */
+:root {
+  color-scheme: light;
+  --paper: #fbf5f7;
+  --surface: #ffffff;
+  --raised: #f4e6ec;
+  --ink: #1b1320;
+  --title: #1b1320;
+  --muted: #5c4a5e;
+  --line: #e3d0d9;
+  --accent: #7a1f3d;
+  --on-accent: #ffffff;
+  --pop: #f0b92e;
+  --on-pop: #1b1320;
+  --rose: #c9506f;
+  --sky: #f0d9e4;
+  --sage: #f5e4c3;
+  --band: #f7e9ee;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #16111c;
+  --surface: #211a2b;
+  --raised: #2c2338;
+  --ink: #f6eef2;
+  --title: #f6eef2;
+  --muted: #cbb9c6;
+  --line: #43344f;
+  --accent: #f0b92e;
+  --on-accent: #16111c;
+  --pop: #f0b92e;
+  --on-pop: #16111c;
+  --rose: #ec8aa5;
+  --sky: #3a2339;
+  --sage: #3b2d24;
+  --band: #211a2b;
+}
+
+/* Tinted areas. Lines and secondary text get darker or lighter to stay readable on the tint. */
+.block-sky,
+.block-sage {
+  --muted: color-mix(in srgb, var(--ink) 82%, var(--tint));
+  --line: color-mix(in srgb, var(--ink) 28%, var(--tint));
+  background: var(--tint);
+}
+
+.block-sky {
+  --tint: var(--sky);
+}
+
+.block-sage {
+  --tint: var(--sage);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-title: var(--title);
+  --color-pop: var(--pop);
+  --color-on-pop: var(--on-pop);
+  --color-rose: var(--rose);
+  --color-band: var(--band);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: linear-gradient(var(--sky), var(--paper)) no-repeat 0 0 / 100% 46rem var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--title);
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .glass {
+    border: 1px solid color-mix(in srgb, var(--surface) 75%, transparent);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+    box-shadow: 0 8px 28px rgb(27 19 32 / 0.1);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+  }
+
+  [data-theme="dark"] .glass {
+    border-color: rgb(255 255 255 / 0.14);
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .heading {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: var(--surface);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .btn-solid {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-solid:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-line {
+    background: var(--surface);
+  }
+
+  .btn-line:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+    transition: color 0.2s;
+  }
+
+  .link:hover {
+    color: var(--accent);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    transition: color 0.2s;
+  }
+
+  .icon-btn:hover {
+    color: var(--accent);
+  }
+
+  .typed-name {
+    display: flex;
+    align-items: center;
+    height: 1.1em;
+    color: var(--title);
+    /* The height limit keeps the whole hero on one laptop screen. */
+    font-size: clamp(2.5rem, min(16vw, 20svh), 11.5rem);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: pre;
+  }
+
+  .caret {
+    width: 0.045em;
+    height: 0.82em;
+    margin-left: 0.06em;
+    background: var(--rose);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  .ticker {
+    animation: ticker 40s linear infinite;
+  }
+
+  /* Change the duration here to make each project stay longer or shorter. */
+  .slide-timer {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transform-origin: left;
+    animation: fill 7s linear both;
+  }
+
+  .carousel-track {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-theme="dark"] .when-light,
+html:not([data-theme="dark"]) .when-dark {
+  display: none;
+}
+
+dialog.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
