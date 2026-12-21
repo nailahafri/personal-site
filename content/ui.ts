@@ -4,8 +4,8 @@ const l = (en: string, id: string): Localized => ({ en, id });
 
 export const nav = [
   { id: "about", label: l("About", "Tentang") },
-  { id: "skills", label: l("Skills", "Keahlian") },
   { id: "projects", label: l("Projects", "Proyek") },
+  { id: "skills", label: l("Skills", "Keahlian") },
   { id: "experience", label: l("Experience", "Pengalaman") },
   { id: "journey", label: l("Journey", "Perjalanan") },
   { id: "contact", label: l("Contact", "Kontak") },

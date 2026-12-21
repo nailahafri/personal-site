@@ -352,8 +352,8 @@ export function HomePage({ locale }: Props) {
     <>
       <Hero locale={locale} />
       <About locale={locale} />
-      <Skills locale={locale} />
       <Projects locale={locale} />
+      <Skills locale={locale} />
       <ExperienceSection locale={locale} />
       <Journey locale={locale} />
       <Beyond locale={locale} />
