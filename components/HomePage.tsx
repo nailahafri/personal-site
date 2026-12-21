@@ -184,14 +184,28 @@ function ProjectSlide({ project, locale }: { project: Project; locale: Locale })
             <dd className="font-semibold">{project.stack.slice(0, 4).join(", ")}</dd>
           </div>
         </dl>
-        <Link
-          href={projectPath(locale, project.slug)}
-          aria-label={`${t.read[locale]}: ${project.name}`}
-          className="btn btn-solid mt-8 self-start"
-        >
-          {t.read[locale]}
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        <div className="mt-8 flex flex-wrap gap-3 self-start">
+          <Link
+            href={projectPath(locale, project.slug)}
+            aria-label={`${t.read[locale]}: ${project.name}`}
+            className="btn btn-solid"
+          >
+            {t.read[locale]}
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          {project.live && (
+            <a
+              href={project.live.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${ui.project.visit[locale]}: ${project.live.label}`}
+              className="btn btn-line"
+            >
+              {ui.project.visit[locale]}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );

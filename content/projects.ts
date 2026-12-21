@@ -20,6 +20,8 @@ export type Project = {
   stack: string[];
   /** Set isPublic to true once a repository is opened: the page then shows a real link. */
   repo: { label: string; url: string; isPublic: boolean };
+  /** The deployed website, when there is one. */
+  live?: { label: string; url: string };
   visual?: ProjectVisualKey;
   images: ProjectImage[];
 };
@@ -94,6 +96,7 @@ export const projects: Project[] = [
       id: "Antarmuka, modul lainnya, dan deployment dikerjakan anggota lain. Rekan tim juga ikut mengembangkan modul XP dan Swarnakata.",
     },
     stack: ["Laravel 11", "PHP", "PostgreSQL", "Pest", "Inertia.js", "React", "TypeScript", "Tailwind CSS"],
+    live: { label: "pplkitera.com", url: "https://pplkitera.com" },
     repo: {
       label: "PPLK-ITERA/PPLK-ITERA-2026",
       url: "https://github.com/PPLK-ITERA/PPLK-ITERA-2026",
@@ -164,6 +167,7 @@ export const projects: Project[] = [
       id: "Alur login Google, fitur stand dan pemindaian, sebagian besar frontend, serta deployment dibangun oleh anggota lainnya.",
     },
     stack: ["Go", "Gin", "GORM", "PostgreSQL", "Google OAuth 2.0", "Swagger", "React", "TypeScript"],
+    live: { label: "kmhexpoitera.com", url: "https://kmhexpoitera.com" },
     repo: {
       label: "Kemahasiswaan-Expo-ITERA/KEXPO-ITERA-2026",
       url: "https://github.com/Kemahasiswaan-Expo-ITERA/KEXPO-ITERA-2026",
@@ -227,6 +231,7 @@ export const projects: Project[] = [
       id: "Bagian saya adalah antarmuka. Enkripsi, pemrosesan surat suara, check-in, admin, dan halaman hasil dibangun oleh anggota lainnya.",
     },
     stack: ["Next.js 15", "TypeScript", "React", "Tailwind CSS", "Figma"],
+    live: { label: "pemira.km.itera.ac.id", url: "https://pemira.km.itera.ac.id" },
     repo: {
       label: "leeclza/pemira-km-2026",
       url: "https://github.com/leeclza/pemira-km-2026",

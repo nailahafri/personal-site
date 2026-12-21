@@ -173,6 +173,7 @@ export const ui = {
     stack: l("Technology", "Teknologi"),
     repository: l("Repository", "Repository"),
     privateRepo: l("Private team repository", "Repository privat milik tim"),
+    visit: l("Visit website", "Kunjungi website"),
     viewRepo: l("View on GitHub", "Lihat di GitHub"),
     screenshots: l("Screenshots", "Tangkapan layar"),
     next: l("Next project", "Proyek berikutnya"),

@@ -56,6 +56,17 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
         <p className="mt-8 max-w-[40rem] text-[clamp(1.25rem,2vw,1.6rem)] leading-normal text-muted">
           {project.summary[locale]}
         </p>
+        {project.live && (
+          <a
+            href={project.live.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-solid mt-8"
+          >
+            {t.visit[locale]}: {project.live.label}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        )}
       </header>
 
       <div className="wrap">
